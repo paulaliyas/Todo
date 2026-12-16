@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Vesting Details – Plan</title>
+  <style>
+    :root {
+      /* Design tokens (from Figma) */
+      --color-rich-blue-01: #00004e;
+      --color-vivid-green-01: #00bf00;
+      --color-white: #ffffff;
+      --color-midnight-04: #e5e7ea;
+      --color-purple-02: #ede5fe;
+      --color-subtitle-text: #808896;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-24: 24px;
+      --spacing-40: 40px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-button: 6px;
+      --font-ping: "Ping AR + LT", "Ping AR LT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ping);
+      background: #f4f5f7;
+      padding: var(--spacing-24);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Card: "Your Plan" */
+    .vesting-plan {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: var(--spacing-24) var(--spacing-24) var(--spacing-40);
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+    }
+
+    .vesting-plan__title {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 34px;
+      color: var(--color-rich-blue-01);
+    }
+
+    /* Plan card: "Cards / Plans" */
+    .vesting-plan__card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      padding: var(--spacing-24);
+      background: var(--color-white);
+      border: 1px solid var(--color-midnight-04);
+      border-radius: var(--radius-lg);
+    }
+
+    .vesting-plan__overview {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-16);
+      width: 100%;
+    }
+
+    .vesting-plan__thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      background: var(--color-purple-02);
+      border-radius: var(--radius-md);
+    }
+
+    .vesting-plan__thumb-icon {
+      display: block;
+    }
+
+    .vesting-plan__info {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 0;
+      min-width: 0;
+    }
+
+    .vesting-plan__name {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: var(--color-rich-blue-01);
+    }
+
+    .vesting-plan__members {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--color-subtitle-text);
+    }
+
+    .vesting-plan__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+      flex-shrink: 0;
+    }
+
+    .vesting-plan__details-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 8px var(--spacing-12) 4px;
+      background: var(--color-white);
+      border: 1px solid var(--color-vivid-green-01);
+      border-radius: var(--radius-button);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 22px;
+      color: var(--color-rich-blue-01);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .vesting-plan__details-btn:hover {
+      background: rgba(0, 191, 0, 0.08);
+    }
+
+    .vesting-plan__details-btn:focus-visible {
+      outline: 2px solid var(--color-vivid-green-01);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <section class="vesting-plan" aria-labelledby="vesting-plan-title">
+    <header class="vesting-plan__header">
+      <h1 id="vesting-plan-title" class="vesting-plan__title">Your vesting details</h1>
+    </header>
+
+    <article class="vesting-plan__card">
+      <div class="vesting-plan__overview">
+        <div class="vesting-plan__thumb">
+          <img class="vesting-plan__thumb-icon" src="assets/icon-users.svg" width="32" height="32" alt="" />
+        </div>
+        <div class="vesting-plan__info">
+          <h2 class="vesting-plan__name">5 years plan</h2>
+          <p class="vesting-plan__members">50 members</p>
+        </div>
+        <div class="vesting-plan__actions">
+          <button type="button" class="vesting-plan__details-btn" dir="auto">View details</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</body>
+</html>

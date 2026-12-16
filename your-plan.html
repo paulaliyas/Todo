@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Plan</title>
+  <style>
+    :root {
+      /* Design tokens (from Figma) */
+      --color-rich-blue-01: #00004e;
+      --color-rich-blue-04: #bfbfd3;
+      --color-vivid-green-01: #00bf00;
+      --color-midnight-01: #00122d;
+      --color-midnight-04: #e5e7ea;
+      --color-midnight-05: #f3f4f5;
+      --color-white: #ffffff;
+      --color-purple-02: #ede5fe;
+      --color-subtitle-text: #808896;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-20: 20px;
+      --spacing-24: 24px;
+      --spacing-32: 32px;
+      --spacing-40: 40px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-2xl: 40px;
+      --radius-button-sm: 6px;
+      --radius-button-lg: 12px;
+      --font-ping: "Ping AR + LT", "Ping AR LT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ping);
+      background: var(--color-midnight-01);
+      color: var(--color-rich-blue-01);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ===== Page container ("Page Content") ===== */
+    .your-plan-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-40);
+      min-height: 100vh;
+      padding: var(--spacing-32) var(--spacing-40) var(--spacing-32);
+      background: var(--color-midnight-05);
+      border-top-left-radius: var(--radius-2xl);
+    }
+
+    .your-plan-page__inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-40);
+      width: 100%;
+      max-width: 1048px;
+    }
+
+    /* ===== Page header ===== */
+    .your-plan-page__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .your-plan-page__back-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--color-white);
+      border: none;
+      border-radius: var(--radius-md);
+      transition: background-color 0.15s ease;
+    }
+
+    .your-plan-page__back-icon-btn:hover { background: var(--color-midnight-04); }
+
+    .your-plan-page__back-icon-btn img { display: block; }
+
+    .your-plan-page__title {
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 40px;
+      text-align: center;
+      color: var(--color-rich-blue-01);
+    }
+
+    .your-plan-page__header-spacer {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Sections stack ===== */
+    .your-plan-page__sections {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-20);
+      width: 100%;
+    }
+
+    .your-plan-page__panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+      width: 100%;
+      padding: var(--spacing-24) var(--spacing-24) var(--spacing-40);
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+    }
+
+    .your-plan-page__panel-title {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 34px;
+      color: var(--color-rich-blue-01);
+    }
+
+    .your-plan-page__vesting-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-16);
+      width: 100%;
+    }
+
+    .your-plan-page__vesting-label {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: var(--color-rich-blue-01);
+    }
+
+    /* ===== Vesting cards ===== */
+    .your-plan-page__vesting-card {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-16);
+      width: 100%;
+      padding: var(--spacing-24);
+      background: var(--color-white);
+      border: 1px solid var(--color-midnight-04);
+      border-radius: var(--radius-lg);
+    }
+
+    .your-plan-page__vesting-card--add {
+      border-style: dashed;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+
+    .your-plan-page__thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      background: var(--color-purple-02);
+      border-radius: var(--radius-md);
+    }
+
+    .your-plan-page__thumb--muted { background: var(--color-midnight-05); }
+
+    .your-plan-page__thumb img { display: block; }
+
+    .your-plan-page__vesting-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 0;
+      min-width: 0;
+    }
+
+    .your-plan-page__vesting-name {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: var(--color-rich-blue-01);
+    }
+
+    .your-plan-page__vesting-meta {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--color-subtitle-text);
+    }
+
+    .your-plan-page__vesting-card--add .your-plan-page__vesting-name,
+    .your-plan-page__vesting-card--add .your-plan-page__vesting-meta {
+      color: var(--color-rich-blue-04);
+    }
+
+    .your-plan-page__vesting-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-16);
+      flex-shrink: 0;
+    }
+
+    .your-plan-page__outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 8px var(--spacing-12) 4px;
+      background: var(--color-white);
+      border: 1px solid var(--color-vivid-green-01);
+      border-radius: var(--radius-button-sm);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 22px;
+      color: var(--color-rich-blue-01);
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .your-plan-page__outline-btn:hover { background: rgba(0, 191, 0, 0.08); }
+
+    /* ===== FAQ accordion ("Questions") ===== */
+    .your-plan-page__faq {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-16);
+      width: 100%;
+      padding: var(--spacing-24);
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+    }
+
+    .your-plan-page__faq-item {
+      padding-bottom: var(--spacing-16);
+      border-bottom: 1px solid var(--color-midnight-04);
+    }
+
+    .your-plan-page__faq-item:last-child { border-bottom: none; }
+
+    .your-plan-page__faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: var(--color-rich-blue-01);
+    }
+
+    .your-plan-page__faq-question::-webkit-details-marker { display: none; }
+
+    .your-plan-page__faq-caret {
+      display: block;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .your-plan-page__faq-item[open] .your-plan-page__faq-caret { transform: rotate(180deg); }
+
+    .your-plan-page__faq-answer {
+      padding-top: var(--spacing-12);
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--color-subtitle-text);
+    }
+
+    /* ===== Footer buttons ===== */
+    .your-plan-page__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .your-plan-page__footer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      padding: 8px var(--spacing-24);
+      border-radius: var(--radius-button-lg);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 26px;
+      color: var(--color-rich-blue-01);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, filter 0.15s ease;
+    }
+
+    .your-plan-page__footer-btn--back {
+      width: 88px;
+      background: var(--color-white);
+      border: 1.5px solid var(--color-vivid-green-01);
+    }
+
+    .your-plan-page__footer-btn--back:hover { background: rgba(0, 191, 0, 0.08); }
+
+    .your-plan-page__footer-btn--save {
+      background: var(--color-vivid-green-01);
+      border: none;
+    }
+
+    .your-plan-page__footer-btn--save:hover { filter: brightness(0.93); }
+
+    button:focus-visible,
+    .your-plan-page__faq-question:focus-visible {
+      outline: 2px solid var(--color-vivid-green-01);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .your-plan-page { padding: var(--spacing-24) var(--spacing-16); }
+      .your-plan-page__vesting-card { flex-wrap: wrap; }
+      .your-plan-page__vesting-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <main class="your-plan-page">
+    <div class="your-plan-page__inner">
+
+      <header class="your-plan-page__header">
+        <button type="button" class="your-plan-page__back-icon-btn" aria-label="Go back">
+          <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL0Fycm93TGVmdCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMSAxMkMyMSAxMi4xOTg5IDIwLjkyMSAxMi4zODk3IDIwLjc4MDMgMTIuNTMwM0MyMC42Mzk3IDEyLjY3MSAyMC40NDg5IDEyLjc1IDIwLjI1IDEyLjc1SDUuNTYwMzFMMTEuMDMwNiAxOC4yMTk0QzExLjEwMDMgMTguMjg5MSAxMS4xNTU2IDE4LjM3MTggMTEuMTkzMyAxOC40NjI4QzExLjIzMSAxOC41NTM5IDExLjI1MDQgMTguNjUxNSAxMS4yNTA0IDE4Ljc1QzExLjI1MDQgMTguODQ4NSAxMS4yMzEgMTguOTQ2MSAxMS4xOTMzIDE5LjAzNzJDMTEuMTU1NiAxOS4xMjgyIDExLjEwMDMgMTkuMjEwOSAxMS4wMzA2IDE5LjI4MDZDMTAuOTYwOSAxOS4zNTAzIDEwLjg3ODIgMTkuNDA1NiAxMC43ODcyIDE5LjQ0MzNDMTAuNjk2MSAxOS40ODEgMTAuNTk4NSAxOS41MDA0IDEwLjUgMTkuNTAwNEMxMC40MDE1IDE5LjUwMDQgMTAuMzAzOSAxOS40ODEgMTAuMjEyOCAxOS40NDMzQzEwLjEyMTggMTkuNDA1NiAxMC4wMzkxIDE5LjM1MDMgOS45NjkzOCAxOS4yODA2TDMuMjE5MzggMTIuNTMwNkMzLjE0OTY0IDEyLjQ2MSAzLjA5NDMyIDEyLjM3ODMgMy4wNTY1OCAxMi4yODcyQzMuMDE4ODQgMTIuMTk2MiAyLjk5OTQxIDEyLjA5ODYgMi45OTk0MSAxMkMyLjk5OTQxIDExLjkwMTQgMy4wMTg4NCAxMS44MDM4IDMuMDU2NTggMTEuNzEyOEMzLjA5NDMyIDExLjYyMTcgMy4xNDk2NCAxMS41MzkgMy4yMTkzOCAxMS40Njk0TDkuOTY5MzggNC43MTkzOEMxMC4xMTAxIDQuNTc4NjQgMTAuMzAxIDQuNDk5NTggMTAuNSA0LjQ5OTU4QzEwLjY5OSA0LjQ5OTU4IDEwLjg4OTkgNC41Nzg2NCAxMS4wMzA2IDQuNzE5MzhDMTEuMTcxNCA0Ljg2MDExIDExLjI1MDQgNS4wNTA5OCAxMS4yNTA0IDUuMjVDMTEuMjUwNCA1LjQ0OTAyIDExLjE3MTQgNS42Mzk4OSAxMS4wMzA2IDUuNzgwNjNMNS41NjAzMSAxMS4yNUgyMC4yNUMyMC40NDg5IDExLjI1IDIwLjYzOTcgMTEuMzI5IDIwLjc4MDMgMTEuNDY5N0MyMC45MjEgMTEuNjEwMyAyMSAxMS44MDExIDIxIDEyWiIgZmlsbD0iIzAwMDA0RSIvPgo8L2c+Cjwvc3ZnPgo=" width="24" height="24" alt="" />
+        </button>
+        <h1 class="your-plan-page__title">Your plan</h1>
+        <span class="your-plan-page__header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <div class="your-plan-page__sections">
+
+        <!-- Your vesting details -->
+        <section class="your-plan-page__panel" aria-labelledby="your-plan-vesting-title">
+          <h2 id="your-plan-vesting-title" class="your-plan-page__panel-title">Your vesting details</h2>
+
+          <div class="your-plan-page__vesting-group">
+            <h3 class="your-plan-page__vesting-label">Your current vesting</h3>
+            <div class="your-plan-page__vesting-card">
+              <p class="your-plan-page__vesting-meta">You do not have vesting schedule</p>
+            </div>
+          </div>
+
+          <div class="your-plan-page__vesting-group">
+            <h3 class="your-plan-page__vesting-label">Your new vesting</h3>
+            <div class="your-plan-page__vesting-card">
+              <div class="your-plan-page__thumb">
+                <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL051bWJlckZpdmUiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMjIgMjBDMjEuOTk5OSAyMS4zNTEyIDIxLjYwODggMjIuNjczNSAyMC44NzM4IDIzLjgwNzRDMjAuMTM4OCAyNC45NDEyIDE5LjA5MTMgMjUuODM4IDE3Ljg1NzggMjYuMzg5N0MxNi42MjQzIDI2Ljk0MTMgMTUuMjU3NiAyNy4xMjQyIDEzLjkyMjUgMjYuOTE2MkMxMi41ODczIDI2LjcwODIgMTEuMzQxIDI2LjExODIgMTAuMzMzNyAyNS4yMTc1QzEwLjIzMDkgMjUuMTMxNSAxMC4xNDY0IDI1LjAyNTYgMTAuMDg1MyAyNC45MDYyQzEwLjAyNDIgMjQuNzg2OSA5Ljk4NzcyIDI0LjY1NjQgOS45NzgwNCAyNC41MjI3QzkuOTY4MzcgMjQuMzg4OSA5Ljk4NTY5IDI0LjI1NDYgMTAuMDI5IDI0LjEyNzdDMTAuMDcyMyAyNC4wMDA4IDEwLjE0MDYgMjMuODgzOSAxMC4yMyAyMy43ODM5QzEwLjMxOTQgMjMuNjg0IDEwLjQyOCAyMy42MDMgMTAuNTQ5MyAyMy41NDU5QzEwLjY3MDYgMjMuNDg4NyAxMC44MDIyIDIzLjQ1NjYgMTAuOTM2MiAyMy40NTEzQzExLjA3MDIgMjMuNDQ2IDExLjIwMzkgMjMuNDY3OCAxMS4zMjkzIDIzLjUxNTJDMTEuNDU0NyAyMy41NjI3IDExLjU2OTMgMjMuNjM0OSAxMS42NjYyIDIzLjcyNzVDMTIuMzgxNiAyNC4zNjczIDEzLjI2NjEgMjQuNzg3OCAxNC4yMTM5IDI0LjkzODZDMTUuMTYxOCAyNS4wODk0IDE2LjEzMyAyNC45NjQyIDE3LjAxMTYgMjQuNTc4QzE3Ljg5MDMgMjQuMTkxOCAxOC42MzkyIDIzLjU2MDggMTkuMTY4OSAyMi43NjA1QzE5LjY5ODcgMjEuOTYwMSAxOS45ODY5IDIxLjAyNDIgMTkuOTk5MiAyMC4wNjQ1QzIwLjAxMTQgMTkuMTA0OCAxOS43NDcyIDE4LjE2MTkgMTkuMjM4IDE3LjM0ODNDMTguNzI4OSAxNi41MzQ3IDE3Ljk5NjMgMTUuODg0OCAxNy4xMjc5IDE1LjQ3NjNDMTYuMjU5NCAxNS4wNjc3IDE1LjI5MTcgMTQuOTE3OCAxNC4zNDAzIDE1LjA0NDRDMTMuMzg4OSAxNS4xNzA5IDEyLjQ5NCAxNS41Njg2IDExLjc2MjUgMTYuMTlDMTEuNjA0MSAxNi4zMjMyIDExLjQwODQgMTYuNDA0IDExLjIwMjIgMTYuNDIxMkMxMC45OTYgMTYuNDM4NCAxMC43ODk1IDE2LjM5MTMgMTAuNjExMiAxNi4yODYyQzEwLjQzMjkgMTYuMTgxMiAxMC4yOTE2IDE2LjAyMzQgMTAuMjA2OCAxNS44MzQ3QzEwLjEyMTkgMTUuNjQ2IDEwLjA5NzcgMTUuNDM1NiAxMC4xMzc1IDE1LjIzMjVMMTIuMDIgNS44MDM3NUMxMi4wNjUzIDUuNTc3MTkgMTIuMTg3NyA1LjM3MzMxIDEyLjM2NjQgNS4yMjY3OUMxMi41NDUxIDUuMDgwMjYgMTIuNzY4OSA1LjAwMDEzIDEzIDVIMjFDMjEuMjY1MiA1IDIxLjUxOTYgNS4xMDUzNiAyMS43MDcxIDUuMjkyODlDMjEuODk0NiA1LjQ4MDQzIDIyIDUuNzM0NzggMjIgNkMyMiA2LjI2NTIyIDIxLjg5NDYgNi41MTk1NyAyMS43MDcxIDYuNzA3MTFDMjEuNTE5NiA2Ljg5NDY0IDIxLjI2NTIgNyAyMSA3SDEzLjgyTDEyLjUzIDEzLjQ1QzEzLjU4OTQgMTMuMDUwNSAxNC43Mjk4IDEyLjkxMzkgMTUuODUzNiAxMy4wNTJDMTYuOTc3MyAxMy4xOSAxOC4wNTA4IDEzLjU5ODYgMTguOTgxOSAxNC4yNDI2QzE5LjkxMzEgMTQuODg2NyAyMC42NzQxIDE1Ljc0NyAyMS4xOTk4IDE2Ljc0OTdDMjEuNzI1NSAxNy43NTI1IDIyIDE4Ljg2NzggMjIgMjBaIiBmaWxsPSIjQTM3REZDIi8+CjwvZz4KPC9zdmc+Cg==" width="32" height="32" alt="" />
+              </div>
+              <div class="your-plan-page__vesting-info">
+                <p class="your-plan-page__vesting-name">5 years schedule</p>
+                <p class="your-plan-page__vesting-meta">50 members</p>
+              </div>
+              <div class="your-plan-page__vesting-actions">
+                <button type="button" class="your-plan-page__outline-btn" dir="auto">Edit schedule</button>
+                <button type="button" class="your-plan-page__outline-btn" dir="auto">View details</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add vesting schedule -->
+        <section class="your-plan-page__panel">
+          <button type="button" class="your-plan-page__vesting-card your-plan-page__vesting-card--add">
+            <span class="your-plan-page__thumb your-plan-page__thumb--muted">
+              <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL1BsdXMiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMjggMTZDMjggMTYuMjY1MiAyNy44OTQ2IDE2LjUxOTYgMjcuNzA3MSAxNi43MDcxQzI3LjUxOTYgMTYuODk0NiAyNy4yNjUyIDE3IDI3IDE3SDE3VjI3QzE3IDI3LjI2NTIgMTYuODk0NiAyNy41MTk2IDE2LjcwNzEgMjcuNzA3MUMxNi41MTk2IDI3Ljg5NDYgMTYuMjY1MiAyOCAxNiAyOEMxNS43MzQ4IDI4IDE1LjQ4MDQgMjcuODk0NiAxNS4yOTI5IDI3LjcwNzFDMTUuMTA1NCAyNy41MTk2IDE1IDI3LjI2NTIgMTUgMjdWMTdINUM0LjczNDc4IDE3IDQuNDgwNDMgMTYuODk0NiA0LjI5Mjg5IDE2LjcwNzFDNC4xMDUzNiAxNi41MTk2IDQgMTYuMjY1MiA0IDE2QzQgMTUuNzM0OCA0LjEwNTM2IDE1LjQ4MDQgNC4yOTI4OSAxNS4yOTI5QzQuNDgwNDMgMTUuMTA1NCA0LjczNDc4IDE1IDUgMTVIMTVWNUMxNSA0LjczNDc4IDE1LjEwNTQgNC40ODA0MyAxNS4yOTI5IDQuMjkyODlDMTUuNDgwNCA0LjEwNTM2IDE1LjczNDggNCAxNiA0QzE2LjI2NTIgNCAxNi41MTk2IDQuMTA1MzYgMTYuNzA3MSA0LjI5Mjg5QzE2Ljg5NDYgNC40ODA0MyAxNyA0LjczNDc4IDE3IDVWMTVIMjdDMjcuMjY1MiAxNSAyNy41MTk2IDE1LjEwNTQgMjcuNzA3MSAxNS4yOTI5QzI3Ljg5NDYgMTUuNDgwNCAyOCAxNS43MzQ4IDI4IDE2WiIgZmlsbD0iI0U1RTdFQSIvPgo8L2c+Cjwvc3ZnPgo=" width="32" height="32" alt="" />
+            </span>
+            <span class="your-plan-page__vesting-info">
+              <span class="your-plan-page__vesting-name">Add your vesting schedule</span>
+              <span class="your-plan-page__vesting-meta">Create your own vesting schedule</span>
+            </span>
+          </button>
+        </section>
+
+        <!-- Questions -->
+        <section class="your-plan-page__faq" aria-label="Frequently asked questions">
+          <details class="your-plan-page__faq-item">
+            <summary class="your-plan-page__faq-question">What is vesting?
+              <img class="your-plan-page__faq-caret" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL0NhcmV0RG93biI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNi42OTIyIDcuOTQyMTlMMTAuNDQyMiAxNC4xOTIyQzEwLjM4NDEgMTQuMjUwMyAxMC4zMTUyIDE0LjI5NjQgMTAuMjM5MyAxNC4zMjc5QzEwLjE2MzUgMTQuMzU5MyAxMC4wODIxIDE0LjM3NTUgMTAgMTQuMzc1NUM5LjkxNzg3IDE0LjM3NTUgOS44MzY1NCAxNC4zNTkzIDkuNzYwNjYgMTQuMzI3OUM5LjY4NDc5IDE0LjI5NjQgOS42MTU4NiAxNC4yNTAzIDkuNTU3ODEgMTQuMTkyMkwzLjMwNzgxIDcuOTQyMTlDMy4xOTA1NCA3LjgyNDkxIDMuMTI0NjUgNy42NjU4NSAzLjEyNDY1IDcuNUMzLjEyNDY1IDcuMzM0MTUgMy4xOTA1NCA3LjE3NTA5IDMuMzA3ODEgNy4wNTc4MUMzLjQyNTA5IDYuOTQwNTQgMy41ODQxNSA2Ljg3NDY1IDMuNzUgNi44NzQ2NUMzLjkxNTg1IDYuODc0NjUgNC4wNzQ5MSA2Ljk0MDU0IDQuMTkyMTkgNy4wNTc4MUwxMCAxMi44NjY0TDE1LjgwNzggNy4wNTc4MUMxNS44NjU5IDYuOTk5NzQgMTUuOTM0OCA2Ljk1MzY4IDE2LjAxMDcgNi45MjIyNUMxNi4wODY2IDYuODkwODMgMTYuMTY3OSA2Ljg3NDY1IDE2LjI1IDYuODc0NjVDMTYuMzMyMSA2Ljg3NDY1IDE2LjQxMzQgNi44OTA4MyAxNi40ODkzIDYuOTIyMjVDMTYuNTY1MiA2Ljk1MzY4IDE2LjYzNDEgNi45OTk3NCAxNi42OTIyIDcuMDU3ODFDMTYuNzUwMyA3LjExNTg4IDE2Ljc5NjMgNy4xODQ4MiAxNi44Mjc3IDcuMjYwNjlDMTYuODU5MiA3LjMzNjU2IDE2Ljg3NTMgNy40MTc4OCAxNi44NzUzIDcuNUMxNi44NzUzIDcuNTgyMTIgMTYuODU5MiA3LjY2MzQ0IDE2LjgyNzcgNy43MzkzMUMxNi43OTYzIDcuODE1MTggMTYuNzUwMyA3Ljg4NDEyIDE2LjY5MjIgNy45NDIxOVoiIGZpbGw9IiMwMDEyMkQiLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt="" />
+            </summary>
+            <p class="your-plan-page__faq-answer">[Answer content to be added]</p>
+          </details>
+          <details class="your-plan-page__faq-item">
+            <summary class="your-plan-page__faq-question">How it works
+              <img class="your-plan-page__faq-caret" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL0NhcmV0RG93biI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNi42OTIyIDcuOTQyMTlMMTAuNDQyMiAxNC4xOTIyQzEwLjM4NDEgMTQuMjUwMyAxMC4zMTUyIDE0LjI5NjQgMTAuMjM5MyAxNC4zMjc5QzEwLjE2MzUgMTQuMzU5MyAxMC4wODIxIDE0LjM3NTUgMTAgMTQuMzc1NUM5LjkxNzg3IDE0LjM3NTUgOS44MzY1NCAxNC4zNTkzIDkuNzYwNjYgMTQuMzI3OUM5LjY4NDc5IDE0LjI5NjQgOS42MTU4NiAxNC4yNTAzIDkuNTU3ODEgMTQuMTkyMkwzLjMwNzgxIDcuOTQyMTlDMy4xOTA1NCA3LjgyNDkxIDMuMTI0NjUgNy42NjU4NSAzLjEyNDY1IDcuNUMzLjEyNDY1IDcuMzM0MTUgMy4xOTA1NCA3LjE3NTA5IDMuMzA3ODEgNy4wNTc4MUMzLjQyNTA5IDYuOTQwNTQgMy41ODQxNSA2Ljg3NDY1IDMuNzUgNi44NzQ2NUMzLjkxNTg1IDYuODc0NjUgNC4wNzQ5MSA2Ljk0MDU0IDQuMTkyMTkgNy4wNTc4MUwxMCAxMi44NjY0TDE1LjgwNzggNy4wNTc4MUMxNS44NjU5IDYuOTk5NzQgMTUuOTM0OCA2Ljk1MzY4IDE2LjAxMDcgNi45MjIyNUMxNi4wODY2IDYuODkwODMgMTYuMTY3OSA2Ljg3NDY1IDE2LjI1IDYuODc0NjVDMTYuMzMyMSA2Ljg3NDY1IDE2LjQxMzQgNi44OTA4MyAxNi40ODkzIDYuOTIyMjVDMTYuNTY1MiA2Ljk1MzY4IDE2LjYzNDEgNi45OTk3NCAxNi42OTIyIDcuMDU3ODFDMTYuNzUwMyA3LjExNTg4IDE2Ljc5NjMgNy4xODQ4MiAxNi44Mjc3IDcuMjYwNjlDMTYuODU5MiA3LjMzNjU2IDE2Ljg3NTMgNy40MTc4OCAxNi44NzUzIDcuNUMxNi44NzUzIDcuNTgyMTIgMTYuODU5MiA3LjY2MzQ0IDE2LjgyNzcgNy43MzkzMUMxNi43OTYzIDcuODE1MTggMTYuNzUwMyA3Ljg4NDEyIDE2LjY5MjIgNy45NDIxOVoiIGZpbGw9IiMwMDEyMkQiLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt="" />
+            </summary>
+            <p class="your-plan-page__faq-answer">[Answer content to be added]</p>
+          </details>
+          <details class="your-plan-page__faq-item">
+            <summary class="your-plan-page__faq-question">What to expect
+              <img class="your-plan-page__faq-caret" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL0NhcmV0RG93biI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNi42OTIyIDcuOTQyMTlMMTAuNDQyMiAxNC4xOTIyQzEwLjM4NDEgMTQuMjUwMyAxMC4zMTUyIDE0LjI5NjQgMTAuMjM5MyAxNC4zMjc5QzEwLjE2MzUgMTQuMzU5MyAxMC4wODIxIDE0LjM3NTUgMTAgMTQuMzc1NUM5LjkxNzg3IDE0LjM3NTUgOS44MzY1NCAxNC4zNTkzIDkuNzYwNjYgMTQuMzI3OUM5LjY4NDc5IDE0LjI5NjQgOS42MTU4NiAxNC4yNTAzIDkuNTU3ODEgMTQuMTkyMkwzLjMwNzgxIDcuOTQyMTlDMy4xOTA1NCA3LjgyNDkxIDMuMTI0NjUgNy42NjU4NSAzLjEyNDY1IDcuNUMzLjEyNDY1IDcuMzM0MTUgMy4xOTA1NCA3LjE3NTA5IDMuMzA3ODEgNy4wNTc4MUMzLjQyNTA5IDYuOTQwNTQgMy41ODQxNSA2Ljg3NDY1IDMuNzUgNi44NzQ2NUMzLjkxNTg1IDYuODc0NjUgNC4wNzQ5MSA2Ljk0MDU0IDQuMTkyMTkgNy4wNTc4MUwxMCAxMi44NjY0TDE1LjgwNzggNy4wNTc4MUMxNS44NjU5IDYuOTk5NzQgMTUuOTM0OCA2Ljk1MzY4IDE2LjAxMDcgNi45MjIyNUMxNi4wODY2IDYuODkwODMgMTYuMTY3OSA2Ljg3NDY1IDE2LjI1IDYuODc0NjVDMTYuMzMyMSA2Ljg3NDY1IDE2LjQxMzQgNi44OTA4MyAxNi40ODkzIDYuOTIyMjVDMTYuNTY1MiA2Ljk1MzY4IDE2LjYzNDEgNi45OTk3NCAxNi42OTIyIDcuMDU3ODFDMTYuNzUwMyA3LjExNTg4IDE2Ljc5NjMgNy4xODQ4MiAxNi44Mjc3IDcuMjYwNjlDMTYuODU5MiA3LjMzNjU2IDE2Ljg3NTMgNy40MTc4OCAxNi44NzUzIDcuNUMxNi44NzUzIDcuNTgyMTIgMTYuODU5MiA3LjY2MzQ0IDE2LjgyNzcgNy43MzkzMUMxNi43OTYzIDcuODE1MTggMTYuNzUwMyA3Ljg4NDEyIDE2LjY5MjIgNy45NDIxOVoiIGZpbGw9IiMwMDEyMkQiLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt="" />
+            </summary>
+            <p class="your-plan-page__faq-answer">[Answer content to be added]</p>
+          </details>
+          <details class="your-plan-page__faq-item">
+            <summary class="your-plan-page__faq-question">Key details
+              <img class="your-plan-page__faq-caret" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHT1NJMy4wL0NhcmV0RG93biI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNi42OTIyIDcuOTQyMTlMMTAuNDQyMiAxNC4xOTIyQzEwLjM4NDEgMTQuMjUwMyAxMC4zMTUyIDE0LjI5NjQgMTAuMjM5MyAxNC4zMjc5QzEwLjE2MzUgMTQuMzU5MyAxMC4wODIxIDE0LjM3NTUgMTAgMTQuMzc1NUM5LjkxNzg3IDE0LjM3NTUgOS44MzY1NCAxNC4zNTkzIDkuNzYwNjYgMTQuMzI3OUM5LjY4NDc5IDE0LjI5NjQgOS42MTU4NiAxNC4yNTAzIDkuNTU3ODEgMTQuMTkyMkwzLjMwNzgxIDcuOTQyMTlDMy4xOTA1NCA3LjgyNDkxIDMuMTI0NjUgNy42NjU4NSAzLjEyNDY1IDcuNUMzLjEyNDY1IDcuMzM0MTUgMy4xOTA1NCA3LjE3NTA5IDMuMzA3ODEgNy4wNTc4MUMzLjQyNTA5IDYuOTQwNTQgMy41ODQxNSA2Ljg3NDY1IDMuNzUgNi44NzQ2NUMzLjkxNTg1IDYuODc0NjUgNC4wNzQ5MSA2Ljk0MDU0IDQuMTkyMTkgNy4wNTc4MUwxMCAxMi44NjY0TDE1LjgwNzggNy4wNTc4MUMxNS44NjU5IDYuOTk5NzQgMTUuOTM0OCA2Ljk1MzY4IDE2LjAxMDcgNi45MjIyNUMxNi4wODY2IDYuODkwODMgMTYuMTY3OSA2Ljg3NDY1IDE2LjI1IDYuODc0NjVDMTYuMzMyMSA2Ljg3NDY1IDE2LjQxMzQgNi44OTA4MyAxNi40ODkzIDYuOTIyMjVDMTYuNTY1MiA2Ljk1MzY4IDE2LjYzNDEgNi45OTk3NCAxNi42OTIyIDcuMDU3ODFDMTYuNzUwMyA3LjExNTg4IDE2Ljc5NjMgNy4xODQ4MiAxNi44Mjc3IDcuMjYwNjlDMTYuODU5MiA3LjMzNjU2IDE2Ljg3NTMgNy40MTc4OCAxNi44NzUzIDcuNUMxNi44NzUzIDcuNTgyMTIgMTYuODU5MiA3LjY2MzQ0IDE2LjgyNzcgNy43MzkzMUMxNi43OTYzIDcuODE1MTggMTYuNzUwMyA3Ljg4NDEyIDE2LjY5MjIgNy45NDIxOVoiIGZpbGw9IiMwMDEyMkQiLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt="" />
+            </summary>
+            <p class="your-plan-page__faq-answer">[Answer content to be added]</p>
+          </details>
+        </section>
+      </div>
+
+      <footer class="your-plan-page__footer">
+        <button type="button" class="your-plan-page__footer-btn your-plan-page__footer-btn--back" dir="auto">Back</button>
+        <button type="button" class="your-plan-page__footer-btn your-plan-page__footer-btn--save" dir="auto">Save</button>
+      </footer>
+
+    </div>
+  </main>
+</body>
+</html>
