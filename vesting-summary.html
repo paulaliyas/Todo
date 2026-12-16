@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vesting Schedule Summary</title>
+  <style>
+    :root {
+      /* Design tokens (from Figma) */
+      --color-rich-blue-01: #00004e;
+      --color-rich-blue-02: #333371;
+      --color-vivid-green-01: #00bf00;
+      --color-midnight-03: #808896;
+      --color-midnight-04: #e5e7ea;
+      --color-midnight-05: #f3f4f5;
+      --color-white: #ffffff;
+      --spacing-8: 8px;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-20: 20px;
+      --spacing-24: 24px;
+      --radius-xl: 20px;
+      --radius-2xl: 40px;
+      --radius-button-lg: 12px;
+      --font-ping: "Ping AR + LT", "Ping AR LT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ping);
+      background: var(--color-midnight-05);
+      color: var(--color-rich-blue-01);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--spacing-24);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Summary card ===== */
+    .vesting-summary {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+    }
+
+    .vesting-summary__body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+      padding: var(--spacing-24);
+    }
+
+    .vesting-summary__title {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 28px;
+      color: var(--color-rich-blue-01);
+    }
+
+    /* ===== Timeline ===== */
+    .vesting-summary__timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+      padding-bottom: var(--spacing-8);
+      list-style: none;
+    }
+
+    .vesting-summary__year {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vesting-summary__year-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .vesting-summary__year-label {
+      flex: 1 0 0;
+      min-width: 0;
+      font-weight: 400;
+      color: var(--color-midnight-03);
+    }
+
+    .vesting-summary__year-percent {
+      flex-shrink: 0;
+      font-weight: 500;
+      color: var(--color-rich-blue-01);
+    }
+
+    .vesting-summary__progress {
+      width: 100%;
+      background: var(--color-midnight-05);
+      border-radius: var(--radius-2xl);
+    }
+
+    .vesting-summary__progress-fill {
+      height: 8px;
+      width: var(--vesting-progress, 0%);
+      background: var(--color-vivid-green-01);
+      border-radius: 100px;
+    }
+
+    .vesting-summary__note {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+      color: var(--color-rich-blue-02);
+    }
+
+    /* ===== Footnote: future plan ===== */
+    .vesting-summary__footnote {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-12);
+      padding: var(--spacing-20) var(--spacing-24);
+      border-top: 1px solid var(--color-midnight-04);
+    }
+
+    .vesting-summary__future {
+      border: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vesting-summary__future-title {
+      padding: 0 10px;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 26px;
+      color: var(--color-rich-blue-01);
+    }
+
+    .vesting-summary__options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-16);
+      padding: 10px;
+    }
+
+    .vesting-summary__option {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: var(--spacing-12);
+      cursor: pointer;
+    }
+
+    .vesting-summary__option-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .vesting-summary__option-mark {
+      display: flex;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .vesting-summary__option-mark img { display: block; }
+
+    .vesting-summary__option-mark .vesting-summary__radio-on { display: none; }
+    .vesting-summary__option-input:checked + .vesting-summary__option-mark .vesting-summary__radio-on { display: block; }
+    .vesting-summary__option-input:checked + .vesting-summary__option-mark .vesting-summary__radio-off { display: none; }
+
+    .vesting-summary__option-input:focus-visible + .vesting-summary__option-mark {
+      outline: 2px solid var(--color-vivid-green-01);
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+
+    .vesting-summary__option-input:disabled ~ * { cursor: default; }
+    .vesting-summary__option:has(.vesting-summary__option-input:disabled) { cursor: default; }
+
+    .vesting-summary__option-text {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 22px;
+      color: var(--color-midnight-03);
+    }
+
+    /* ===== Close button ===== */
+    .vesting-summary__close-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-8);
+      width: 100%;
+      height: 56px;
+      padding: var(--spacing-8);
+      background: var(--color-white);
+      border: 1.5px solid var(--color-vivid-green-01);
+      border-radius: var(--radius-button-lg);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 26px;
+      color: var(--color-rich-blue-01);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .vesting-summary__close-btn:hover { background: rgba(0, 191, 0, 0.08); }
+
+    .vesting-summary__close-btn:focus-visible {
+      outline: 2px solid var(--color-vivid-green-01);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <section class="vesting-summary" aria-labelledby="vesting-summary-title">
+    <div class="vesting-summary__body">
+      <h1 id="vesting-summary-title" class="vesting-summary__title" dir="auto">Vesting schedule</h1>
+
+      <ol class="vesting-summary__timeline">
+        <li class="vesting-summary__year">
+          <div class="vesting-summary__year-row">
+            <span class="vesting-summary__year-label">Year 1</span>
+            <span class="vesting-summary__year-percent">20%</span>
+          </div>
+          <div class="vesting-summary__progress" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="Year 1 vested">
+            <div class="vesting-summary__progress-fill" style="--vesting-progress: 20%"></div>
+          </div>
+        </li>
+        <li class="vesting-summary__year">
+          <div class="vesting-summary__year-row">
+            <span class="vesting-summary__year-label">Year 2</span>
+            <span class="vesting-summary__year-percent">40%</span>
+          </div>
+          <div class="vesting-summary__progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Year 2 vested">
+            <div class="vesting-summary__progress-fill" style="--vesting-progress: 40%"></div>
+          </div>
+        </li>
+        <li class="vesting-summary__year">
+          <div class="vesting-summary__year-row">
+            <span class="vesting-summary__year-label">Year 3</span>
+            <span class="vesting-summary__year-percent">60%</span>
+          </div>
+          <div class="vesting-summary__progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Year 3 vested">
+            <div class="vesting-summary__progress-fill" style="--vesting-progress: 60%"></div>
+          </div>
+        </li>
+        <li class="vesting-summary__year">
+          <div class="vesting-summary__year-row">
+            <span class="vesting-summary__year-label">Year 4</span>
+            <span class="vesting-summary__year-percent">80%</span>
+          </div>
+          <div class="vesting-summary__progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Year 4 vested">
+            <div class="vesting-summary__progress-fill" style="--vesting-progress: 80%"></div>
+          </div>
+        </li>
+        <li class="vesting-summary__year">
+          <div class="vesting-summary__year-row">
+            <span class="vesting-summary__year-label">Year 5</span>
+            <span class="vesting-summary__year-percent">100%</span>
+          </div>
+          <div class="vesting-summary__progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Year 5 vested">
+            <div class="vesting-summary__progress-fill" style="--vesting-progress: 100%"></div>
+          </div>
+        </li>
+      </ol>
+
+      <p class="vesting-summary__note">Employees keep all contributions if they stay through the full vesting period.</p>
+    </div>
+
+    <div class="vesting-summary__footnote">
+      <fieldset class="vesting-summary__future" disabled>
+        <legend class="vesting-summary__future-title">Your future plan</legend>
+        <div class="vesting-summary__options">
+          <label class="vesting-summary__option">
+            <input class="vesting-summary__option-input" type="radio" name="vesting-future-plan" value="keep-vested" />
+            <span class="vesting-summary__option-mark">
+              <img class="vesting-summary__radio-off" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSYWRpbyI+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiIGZpbGw9IiNFNUU3RUEiLz4KPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgc3Ryb2tlPSIjODA4ODk2Ii8+CjwvZz4KPC9zdmc+Cg==" width="16" height="16" alt="" />
+              <img class="vesting-summary__radio-on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSYWRpbyI+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiIGZpbGw9IiNFNUU3RUEiLz4KPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgc3Ryb2tlPSIjODA4ODk2Ii8+CjxjaXJjbGUgaWQ9ImNpcmNsZSIgY3g9IjguMDAwMDIiIGN5PSI4LjAwMDAyIiByPSI1IiBmaWxsPSIjODA4ODk2Ii8+CjwvZz4KPC9zdmc+Cg==" width="16" height="16" alt="" />
+            </span>
+            <span class="vesting-summary__option-text">Keep 100% vested</span>
+          </label>
+          <label class="vesting-summary__option">
+            <input class="vesting-summary__option-input" type="radio" name="vesting-future-plan" value="continue" checked />
+            <span class="vesting-summary__option-mark">
+              <img class="vesting-summary__radio-off" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSYWRpbyI+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiIGZpbGw9IiNFNUU3RUEiLz4KPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgc3Ryb2tlPSIjODA4ODk2Ii8+CjwvZz4KPC9zdmc+Cg==" width="16" height="16" alt="" />
+              <img class="vesting-summary__radio-on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSYWRpbyI+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiIGZpbGw9IiNFNUU3RUEiLz4KPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgc3Ryb2tlPSIjODA4ODk2Ii8+CjxjaXJjbGUgaWQ9ImNpcmNsZSIgY3g9IjguMDAwMDIiIGN5PSI4LjAwMDAyIiByPSI1IiBmaWxsPSIjODA4ODk2Ii8+CjwvZz4KPC9zdmc+Cg==" width="16" height="16" alt="" />
+            </span>
+            <span class="vesting-summary__option-text">Continue with same plan</span>
+          </label>
+          <label class="vesting-summary__option">
+            <input class="vesting-summary__option-input" type="radio" name="vesting-future-plan" value="stop" />
+            <span class="vesting-summary__option-mark">
+              <img class="vesting-summary__radio-off" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSYWRpbyI+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiIGZpbGw9IiNFNUU3RUEiLz4KPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgc3Ryb2tlPSIjODA4ODk2Ii8+CjwvZz4KPC9zdmc+Cg==" width="16" height="16" alt="" />
+              <img class="vesting-summary__radio-on" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSYWRpbyI+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiIGZpbGw9IiNFNUU3RUEiLz4KPHJlY3QgeD0iMC41IiB5PSIwLjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjcuNSIgc3Ryb2tlPSIjODA4ODk2Ii8+CjxjaXJjbGUgaWQ9ImNpcmNsZSIgY3g9IjguMDAwMDIiIGN5PSI4LjAwMDAyIiByPSI1IiBmaWxsPSIjODA4ODk2Ii8+CjwvZz4KPC9zdmc+Cg==" width="16" height="16" alt="" />
+            </span>
+            <span class="vesting-summary__option-text">Stop contributing</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="button" class="vesting-summary__close-btn" dir="auto">Close</button>
+    </div>
+  </section>
+</body>
+</html>
